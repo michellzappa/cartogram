@@ -34,7 +34,9 @@ class GeneratorViewModel: ObservableObject {
     @Published var isGenerating = false
     @Published var progress: String = ""
     @Published var generatedImage: UIImage?
-    @Published var lastError: String?
+    @Published var lastError: String? {
+        didSet { if lastError != nil { RatingPrompt.shared.recordError() } }
+    }
     @Published var locationString: String = "Locating..."
     @Published var showShareSheet = false
     @Published var rotation: Double = 0 // radians
@@ -331,6 +333,7 @@ class GeneratorViewModel: ObservableObject {
                 DispatchQueue.main.async {
                     if success {
                         self.progress = "Saved to Photos!"
+                        RatingPrompt.shared.recordSatisfaction()
                     } else {
                         self.lastError = error?.localizedDescription ?? "Failed to save"
                     }
@@ -344,6 +347,7 @@ class GeneratorViewModel: ObservableObject {
                 DispatchQueue.main.async {
                     if success {
                         self.progress = "Saved to Photos!"
+                        RatingPrompt.shared.recordSatisfaction()
                     } else {
                         self.lastError = error?.localizedDescription ?? "Failed to save"
                     }
