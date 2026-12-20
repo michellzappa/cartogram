@@ -57,3 +57,18 @@ targets:
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: 992N457T8D
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+  # Unit tests for the rating prompt pacing engine. The bundle compiles
+  # iOS/RatingPrompt.swift into itself, so it needs no host app.
+  CartogramIOSTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - iOSTests
+      - iOS/RatingPrompt.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.centaur-labs.cartogram.tests
+        GENERATE_INFOPLIST_FILE: true
+        SWIFT_VERSION: "5.9"
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
